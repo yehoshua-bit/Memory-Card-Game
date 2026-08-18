@@ -1,0 +1,197 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-size: clamp(1.4rem, 4vw, 2.2rem); /* Dynamic responsive typography */
+    margin-bottom: 12px;
+    color: #38bdf8;
+    text-align: center;
+}
+
+.stats {
+    display: flex;
+    gap: 30px;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    background: #1e293b;
+    padding: 10px 24px;
+    border-radius: 12px;
+}
+
+.stats strong {
+    color: #38bdf8;
+}
+
+/* Grid Layout */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    /* Scales based on screen width/height, but caps at 440px so it never stretches */
+    width: min(90vw, 75vh);
+    max-width: 440px;
+    perspective: 1000px; /* Gives 3D depth for card flips */
+}
+
+.card {
+    aspect-ratio: 1; /* Keeps cards perfectly square on all screens */
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+    cursor: pointer;
+}
+
+.card-back img {
+    width: 82%;
+    height: 82%;
+    object-fit: cover; /* Crops image neatly inside card frame */
+    border-radius: 8px; /* Inset rounded corners */
+    pointer-events: none; /* Prevents dragging image */
+}
+
+/* Trigger 3D rotation on flip or match */
+.card.flipped, 
+.card.matched {
+    transform: rotateY(180deg);
+}
+
+.card.matched {
+    cursor: default;
+}
+
+/* Front and Back Face setup */
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* Hides face when flipped away */
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
+    user-select: none;
+}
+
+/* Covered Card Face (Shows ?) */
+.card-front {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    border: 2px solid #475569;
+}
+
+.card-front::after {
+    content: '?';
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    color: #64748b;
+    font-weight: bold;
+}
+
+/* Exposed Symbol Face */
+.card-back {
+    background: linear-gradient(135deg, #334155, #1e293b);
+    border: 2px solid #38bdf8;
+    transform: rotateY(180deg);
+}
+
+.card.matched .card-back {
+    border-color: #4ade80;
+    background: linear-gradient(135deg, #14532d, #166534);
+}
+
+button {
+    margin-top: 12px;
+    padding: 10px 24px;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    font-weight: 600;
+    color: #0f172a;
+    background: #38bdf8;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+button:hover {
+    background: #7dd3fc;
+}
+
+.win-message {
+    margin-top: 10px;
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    color: #4ade80;
+    font-weight: bold;
+    height: 28px;
+    text-align: center;
+}
+
+/* RESPONSIVE MEDIA QUERIES */
+
+/* 1. Small Mobile Screens (360px width or less) */
+@media screen and (max-width: 360px) {
+    .grid {
+        gap: 6px;
+    }
+    .stats {
+        padding: 8px 14px;
+    }
+    .card-face {
+        border-radius: 8px;
+    }
+    .card-back img {
+        border-radius: 5px;
+    }
+}
+
+/* 2. Desktop & Larger Displays (768px and up) */
+@media screen and (min-width: 768px) {
+    .grid {
+        gap: 12px;
+    }
+    button {
+        padding: 12px 28px;
+    }
+}
+
+/* 3. Landscape Mobile Mode (Prevents vertical overflow) */
+@media screen and (max-height: 550px) and (orientation: landscape) {
+    body {
+        padding: 8px;
+    }
+    h1 {
+        font-size: 1.2rem;
+        margin-bottom: 4px;
+    }
+    .stats {
+        margin-bottom: 8px;
+        padding: 4px 16px;
+    }
+    .grid {
+        width: min(80vw, 55vh); /* Shrinks board so no scrolling is required */
+        gap: 6px;
+    }
+    button {
+        margin-top: 6px;
+        padding: 6px 18px;
+    }
+    .win-message {
+        margin-top: 4px;
+        height: 20px;
+        font-size: 0.9rem;
+    }
+}

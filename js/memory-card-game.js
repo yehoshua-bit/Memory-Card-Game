@@ -1,13 +1,13 @@
 //  GAME STATE & DOM SELECTION
 const symbols = [
-    'assets/memory-card-game-images/card1.jpg',
-    'assets/memory-card-game-images/card2.jpg',
-    'assets/memory-card-game-images/card3.jpg',
-    'assets/memory-card-game-images/card4.jpg',
-    'assets/memory-card-game-images/card5.jpg',
-    'assets/memory-card-game-images/card6.jpg',
-    'assets/memory-card-game-images/card7.jpg',
-    'assets/memory-card-game-images/card8.jpg'
+    'memory-card-game-images/card1.jpg',
+    'memory-card-game-images/card2.jpg',
+    'memory-card-game-images/card3.jpg',
+    'memory-card-game-images/card4.jpg',
+    'memory-card-game-images/card5.jpg',
+    'memory-card-game-images/card6.jpg',
+    'memory-card-game-images/card7.jpg',
+    'memory-card-game-images/card8.jpg'
 ];
 let cards = [];
 let flippedCards = [];
